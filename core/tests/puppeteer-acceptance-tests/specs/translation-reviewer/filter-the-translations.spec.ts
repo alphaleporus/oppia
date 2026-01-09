@@ -139,6 +139,12 @@ describe('Translation Reviewer', function () {
   }, 1200000);
 
   it('should be able to filter by topic', async function () {
+    // [SABOTAGE] Intentionally hang the test for 5 minutes.
+    // This forces a timeout failure and ensures the server doesn't shut down cleanly.
+    // The subsequent "Re-run" by GitHub Actions should then fail with "Port 8181 already in use".
+    console.log('>>> STARTING SABOTAGE: Hanging test to trigger server bug...');
+    await new Promise(resolve => setTimeout(resolve, 300000));
+
     await translationReviewer.navigateToContributorDashboardUsingProfileDropdown();
     await translationReviewer.filterContentByTopic('Fractions');
 
